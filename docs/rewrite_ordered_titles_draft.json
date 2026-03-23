@@ -1,0 +1,103 @@
+{
+  "sections": [
+    {
+      "heading": "本次目标",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "验证 Feishu 云文档中的阶段标题采用 H1 结构写入",
+            "验证各分节标题采用真实标题层级，而不是有序列表项",
+            "确认通过 wiki 链接可直接写入对应的飞书云文档正文"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "完成内容",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "已完成 Feishu 自建应用鉴权、tenant_access_token 获取和 wiki 节点解析",
+            "已打通从本地 skill 到飞书 docx 正文的追加写入链路",
+            "已实现预览后确认再写入的交互保护，避免未确认内容直接落库",
+            "已将分节标题从 ordered block 调整回 heading2，恢复真实标题层级语义",
+            "已保留正文中的无序列表、代码块和普通文档表格写入能力"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "关键决策",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "v1 仅支持 /wiki/... 链接，不对 /docx/... 做自动兼容",
+            "项目文档标题由用户在飞书中预先创建，skill 只负责追加正文内容",
+            "阶段标题采用 H1，分节标题采用 H2，正文才允许使用无序列表",
+            "图形能力暂缓，普通文档表格保留为首批结构化内容能力"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "涉及文件/模块",
+      "blocks": [
+        {
+          "type": "table",
+          "header_row": true,
+          "rows": [
+            [
+              "模块/文件",
+              "作用"
+            ],
+            [
+              "scripts/feishu_progress_writer.py",
+              "Feishu 写入 CLI、文档解析和块结构渲染"
+            ],
+            [
+              "tests/test_cli.py",
+              "CLI 行为与块结构测试"
+            ],
+            [
+              "SKILL.md",
+              "skill 使用说明、工作流和写入规则"
+            ],
+            [
+              "~/.codex/feishu-progress-writer/*.json",
+              "本地凭证和项目映射运行时配置"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "风险/问题",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "标题编号是否显示为 1、2、2.1 取决于飞书文档是否启用原生标题编号设置，不能用 ordered block 替代",
+            "其他飞书成员若要在自己的 Codex 中调用该 skill，仍需要在各自电脑上安装该 skill",
+            "飞书应用即使已发布，目标文档仍需要对该应用具备实际访问权限"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "下一步",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "向测试 wiki 文档执行一次真实写入并回读块结构",
+            "确认视觉效果符合预期后，再执行本地安装",
+            "补充面向其他成员的安装与使用说明"
+          ]
+        }
+      ]
+    }
+  ]
+}

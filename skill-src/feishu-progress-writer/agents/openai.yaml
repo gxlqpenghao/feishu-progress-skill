@@ -1,0 +1,7 @@
+interface:
+  display_name: "Feishu Progress Writer"
+  short_description: "Draft and confirm Feishu progress writes"
+  default_prompt: "Use $feishu-progress-writer to draft a progress update, let me confirm it, then write it into my Feishu wiki document."
+
+policy:
+  allow_implicit_invocation: false
